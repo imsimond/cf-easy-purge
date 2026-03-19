@@ -1,2 +1,10 @@
-# cf-easy-purge
+# CF Easy Purge
 
+Activate this plugin, and you'll get a new dropdown menu in your WordPress admin bar, with:
+
+- Purge everything (guess what this does)
+- Purge stylesheet (based on `get_stylesheet_uri()`)
+
+To purge other individual files, you'll need to use the Cloudflare settings page as normal.
+
+All configuration comes from the Cloudflare plugin.

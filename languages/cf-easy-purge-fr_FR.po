@@ -1,0 +1,74 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: CF Easy Purge 20260319\n"
+"PO-Revision-Date: 2026-03-19 00:00+0000\n"
+"Last-Translator: Simon Dickson <hello@simondickson.co.uk>\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare Purge"
+msgstr "Purge du cache Cloudflare"
+
+#: ../cf-easy-purge.php:1
+msgid "Purge everything"
+msgstr "Tout purger"
+
+#: ../cf-easy-purge.php:1
+msgid "Purge stylesheet"
+msgstr "Purger la feuille de style"
+
+#: ../cf-easy-purge.php:1
+msgid "You are not allowed to do this."
+msgstr "Vous n’avez pas l’autorisation d’effectuer cette action."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare plugin classes are not available."
+msgstr "Les classes du plugin Cloudflare ne sont pas disponibles."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare plugin is not configured."
+msgstr "Le plugin Cloudflare n’est pas configuré."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare config file was not found."
+msgstr "Fichier de configuration Cloudflare introuvable."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare config file is invalid."
+msgstr "Fichier de configuration Cloudflare invalide."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare domain cache is empty."
+msgstr "Le cache des domaines Cloudflare est vide."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare zone tag could not be resolved."
+msgstr "Impossible de déterminer le tag de zone Cloudflare."
+
+#: ../cf-easy-purge.php:1
+msgid "Stylesheet URL could not be determined."
+msgstr "Impossible de déterminer l’URL de la feuille de style."
+
+#: ../cf-easy-purge.php:1
+msgid "Unknown purge action."
+msgstr "Action de purge inconnue."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare cache purged: everything."
+msgstr "Cache Cloudflare purgé : tout."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare cache purge failed: everything."
+msgstr "Échec de la purge du cache Cloudflare : tout."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare cache purged: stylesheet."
+msgstr "Cache Cloudflare purgé : feuille de style."
+
+#: ../cf-easy-purge.php:1
+msgid "Cloudflare cache purge failed: stylesheet."
+msgstr "Échec de la purge du cache Cloudflare : feuille de style."

@@ -6,7 +6,7 @@
  * Version:           20260319
  * Author:            Simon Dickson
  * Author URI:        https://simondickson.co.uk
- * Text Domain:
+ * Text Domain:       cf-easy-purge
  * Requires Plugins:  cloudflare
  * License:           GPL v2 or later
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.txt
@@ -24,6 +24,14 @@ add_action( 'admin_post_cf_easy_purge_stylesheet', 'cf_easy_purge_handle_purge_s
 add_action( 'admin_notices', 'cf_easy_purge_admin_notice' );
 
 /**
+ * Load plugin textdomain for translations.
+ */
+function cf_easy_purge_load_textdomain() {
+	load_plugin_textdomain( 'cf-easy-purge', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+}
+add_action( 'plugins_loaded', 'cf_easy_purge_load_textdomain' );
+
+/**
  * Add a Cloudflare purge dropdown to the wp-admin toolbar.
  *
  * @param WP_Admin_Bar $wp_admin_bar Admin bar object.
@@ -36,7 +44,7 @@ function cf_easy_purge_add_admin_bar_menu( $wp_admin_bar ) {
 	$wp_admin_bar->add_node(
 		array(
 			'id'    => 'cf-easy-purge',
-			'title' => 'Cloudflare Purge',
+			'title' => esc_html__( 'Cloudflare Purge', 'cf-easy-purge' ),
 			'href'  => false,
 		)
 	);
@@ -45,7 +53,7 @@ function cf_easy_purge_add_admin_bar_menu( $wp_admin_bar ) {
 		array(
 			'id'     => 'cf-easy-purge-everything',
 			'parent' => 'cf-easy-purge',
-			'title'  => 'Purge everything',
+			'title'  => esc_html__( 'Purge everything', 'cf-easy-purge' ),
 			'href'   => wp_nonce_url(
 				admin_url( 'admin-post.php?action=cf_easy_purge_everything' ),
 				'cf_easy_purge_everything'
@@ -57,7 +65,7 @@ function cf_easy_purge_add_admin_bar_menu( $wp_admin_bar ) {
 		array(
 			'id'     => 'cf-easy-purge-stylesheet',
 			'parent' => 'cf-easy-purge',
-			'title'  => 'Purge stylesheet',
+			'title'  => esc_html__( 'Purge stylesheet', 'cf-easy-purge' ),
 			'href'   => wp_nonce_url(
 				admin_url( 'admin-post.php?action=cf_easy_purge_stylesheet' ),
 				'cf_easy_purge_stylesheet'
@@ -106,21 +114,21 @@ function cf_easy_purge_handle_purge_stylesheet() {
  */
 function cf_easy_purge_cloudflare_action( $action ) {
 	if ( ! class_exists( '\\Cloudflare\\APO\\WordPress\\WordPressClientAPI' ) ) {
-		return new WP_Error( 'cloudflare_not_loaded', 'Cloudflare plugin classes are not available.' );
+		return new WP_Error( 'cloudflare_not_loaded', __( 'Cloudflare plugin classes are not available.', 'cf-easy-purge' ) );
 	}
 
 	if ( ! defined( 'CLOUDFLARE_PLUGIN_DIR' ) ) {
-		return new WP_Error( 'cloudflare_not_configured', 'Cloudflare plugin is not configured.' );
+		return new WP_Error( 'cloudflare_not_configured', __( 'Cloudflare plugin is not configured.', 'cf-easy-purge' ) );
 	}
 
 	$config_file = trailingslashit( CLOUDFLARE_PLUGIN_DIR ) . 'config.json';
 	if ( ! file_exists( $config_file ) ) {
-		return new WP_Error( 'cloudflare_config_missing', 'Cloudflare config file was not found.' );
+		return new WP_Error( 'cloudflare_config_missing', __( 'Cloudflare config file was not found.', 'cf-easy-purge' ) );
 	}
 
 	$config_data = wp_json_file_decode( $config_file, array( 'associative' => true ) );
 	if ( ! is_array( $config_data ) ) {
-		return new WP_Error( 'cloudflare_config_invalid', 'Cloudflare config file is invalid.' );
+		return new WP_Error( 'cloudflare_config_invalid', __( 'Cloudflare config file is invalid.', 'cf-easy-purge' ) );
 	}
 
 	$config_content = wp_json_encode( $config_data );
@@ -133,12 +141,12 @@ function cf_easy_purge_cloudflare_action( $action ) {
 
 	$domain_list = $integration->getDomainList();
 	if ( empty( $domain_list ) ) {
-		return new WP_Error( 'cloudflare_domain_missing', 'Cloudflare domain cache is empty.' );
+		return new WP_Error( 'cloudflare_domain_missing', __( 'Cloudflare domain cache is empty.', 'cf-easy-purge' ) );
 	}
 
 	$zone_tag = $client_api->getZoneTag( $domain_list[0] );
 	if ( empty( $zone_tag ) ) {
-		return new WP_Error( 'cloudflare_zone_missing', 'Cloudflare zone tag could not be resolved.' );
+		return new WP_Error( 'cloudflare_zone_missing', __( 'Cloudflare zone tag could not be resolved.', 'cf-easy-purge' ) );
 	}
 
 	if ( 'everything' === $action ) {
@@ -148,13 +156,13 @@ function cf_easy_purge_cloudflare_action( $action ) {
 	if ( 'stylesheet' === $action ) {
 		$stylesheet_url = get_stylesheet_uri();
 		if ( empty( $stylesheet_url ) ) {
-			return new WP_Error( 'stylesheet_missing', 'Stylesheet URL could not be determined.' );
+			return new WP_Error( 'stylesheet_missing', __( 'Stylesheet URL could not be determined.', 'cf-easy-purge' ) );
 		}
 
 		return $client_api->zonePurgeFiles( $zone_tag, array( $stylesheet_url ) );
 	}
 
-	return new WP_Error( 'invalid_action', 'Unknown purge action.' );
+	return new WP_Error( 'invalid_action', __( 'Unknown purge action.', 'cf-easy-purge' ) );
 }
 
 /**
@@ -204,12 +212,12 @@ function cf_easy_purge_admin_notice() {
 
 	$messages = array(
 		'everything' => array(
-			'success' => 'Cloudflare cache purged: everything.',
-			'error'   => 'Cloudflare cache purge failed: everything.',
+			'success' => __( 'Cloudflare cache purged: everything.', 'cf-easy-purge' ),
+			'error'   => __( 'Cloudflare cache purge failed: everything.', 'cf-easy-purge' ),
 		),
 		'stylesheet' => array(
-			'success' => 'Cloudflare cache purged: stylesheet.',
-			'error'   => 'Cloudflare cache purge failed: stylesheet.',
+			'success' => __( 'Cloudflare cache purged: stylesheet.', 'cf-easy-purge' ),
+			'error'   => __( 'Cloudflare cache purge failed: stylesheet.', 'cf-easy-purge' ),
 		),
 	);
 
