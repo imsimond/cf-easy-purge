@@ -29,7 +29,7 @@ add_action( 'admin_notices', 'cf_easy_purge_admin_notice' );
 function cf_easy_purge_load_textdomain() {
 	load_plugin_textdomain( 'cf-easy-purge', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }
-add_action( 'plugins_loaded', 'cf_easy_purge_load_textdomain' );
+add_action( 'init', 'cf_easy_purge_load_textdomain' );
 
 /**
  * Add a Cloudflare purge dropdown to the wp-admin toolbar.
