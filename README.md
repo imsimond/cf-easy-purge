@@ -8,3 +8,7 @@ Activate this plugin, and you'll get a new dropdown menu in your WordPress admin
 To purge other individual files, you'll need to use the Cloudflare settings page as normal.
 
 All configuration comes from the Cloudflare plugin.
+
+## License
+
+This plugin is released under the MIT License. See the `LICENSE` file for full terms.
